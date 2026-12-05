@@ -1,0 +1,95 @@
+{
+  "rank": 0,
+  "parameters": [
+    {"name": "layer.weight", "shape": [16], "dtype": "float32"},
+    {"name": "layer.bias", "shape": [4], "dtype": "float32"}
+  ],
+  "old_mapping": {
+    "version": "parameter-64",
+    "shard_count": 64,
+    "coordinate_system": "flat-parameter-v1",
+    "assignments": [
+      {
+        "parameter": "layer.weight",
+        "shard": 0,
+        "param_range": [0, 8],
+        "shard_range": [0, 8],
+        "checksum": "old-weight-shard-0"
+      },
+      {
+        "parameter": "layer.weight",
+        "shard": 1,
+        "param_range": [8, 16],
+        "shard_range": [0, 8],
+        "checksum": "old-weight-shard-1"
+      },
+      {
+        "parameter": "layer.bias",
+        "shard": 63,
+        "param_range": [0, 4],
+        "shard_range": [0, 4],
+        "checksum": "old-bias-shard-63"
+      }
+    ]
+  },
+  "new_mapping": {
+    "version": "parameter-80",
+    "shard_count": 80,
+    "coordinate_system": "flat-parameter-v2",
+    "assignments": [
+      {
+        "parameter": "layer.weight",
+        "shard": 0,
+        "param_range": [0, 10],
+        "shard_range": [0, 10],
+        "checksum": "new-weight-shard-0"
+      },
+      {
+        "parameter": "layer.weight",
+        "shard": 1,
+        "param_range": [10, 16],
+        "shard_range": [0, 6],
+        "checksum": "new-weight-shard-1"
+      },
+      {
+        "parameter": "layer.bias",
+        "shard": 79,
+        "param_range": [0, 4],
+        "shard_range": [0, 4],
+        "checksum": "new-bias-shard-79"
+      }
+    ]
+  },
+  "optimizer_state": [
+    {
+      "parameter": "layer.weight",
+      "state_key": "exp_avg",
+      "shard": 7,
+      "param_range": [0, 8],
+      "shard_range": [64, 72],
+      "version": "optimizer-64",
+      "checksum": "opt-expavg-0"
+    },
+    {
+      "parameter": "layer.weight",
+      "state_key": "exp_avg",
+      "shard": 9,
+      "param_range": [8, 16],
+      "shard_range": [64, 72],
+      "version": "optimizer-64",
+      "checksum": "opt-expavg-1"
+    },
+    {
+      "parameter": "layer.bias",
+      "state_key": "exp_avg",
+      "shard": 63,
+      "param_range": [0, 4],
+      "shard_range": [128, 132],
+      "version": "optimizer-64",
+      "checksum": "opt-bias"
+    }
+  ],
+  "optimizer_shard_count": 64,
+  "optimizer_version": "optimizer-64",
+  "recovery_events": []
+}

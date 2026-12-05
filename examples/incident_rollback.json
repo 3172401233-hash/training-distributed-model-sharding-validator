@@ -1,0 +1,38 @@
+{
+  "rank": 0,
+  "parameters": [
+    {"name": "w", "shape": [8], "dtype": "float32"},
+    {"name": "other", "shape": [4], "dtype": "float32"}
+  ],
+  "old_mapping": {
+    "version": "parameter-64",
+    "shard_count": 64,
+    "coordinate_system": "flat-parameter-v1",
+    "assignments": [
+      {"parameter": "w", "shard": 0, "param_range": [0, 4], "shard_range": [0, 4]},
+      {"parameter": "w", "shard": 1, "param_range": [4, 8], "shard_range": [0, 4]},
+      {"parameter": "other", "shard": 0, "param_range": [0, 4], "shard_range": [4, 8]}
+    ]
+  },
+  "new_mapping": {
+    "version": "parameter-80",
+    "shard_count": 80,
+    "coordinate_system": "flat-parameter-v2",
+    "assignments": [
+      {"parameter": "w", "shard": 0, "param_range": [0, 4], "shard_range": [0, 4]},
+      {"parameter": "w", "shard": 1, "param_range": [4, 8], "shard_range": [0, 4]},
+      {"parameter": "other", "shard": 0, "param_range": [0, 4], "shard_range": [4, 8]}
+    ]
+  },
+  "optimizer_state": [],
+  "recovery_events": [
+    {"seq": 1, "type": "checkpoint_saved", "rank": 0, "checkpoint": "safe-step-100", "step": 100},
+    {"seq": 2, "type": "load_started", "rank": 0},
+    {"seq": 3, "type": "shard_loaded", "rank": 0, "artifact": "new_parameter", "shard": 0, "version": "parameter-80"},
+    {"seq": 4, "type": "training_started", "rank": 0, "step": 100},
+    {"seq": 5, "type": "gradient_written", "rank": 0, "step": 101, "parameter": "w", "shard": 0, "shard_offset": 4, "length": 2},
+    {"seq": 6, "type": "gradient_written", "rank": 0, "step": 102, "parameter": "w", "param_range": [9, 10]},
+    {"seq": 7, "type": "rollback_requested", "rank": 0, "target_checkpoint": "safe-step-100", "reason": "coordinate-system-mismatch"},
+    {"seq": 8, "type": "rollback_completed", "rank": 0, "checkpoint": "safe-step-100"}
+  ]
+}
